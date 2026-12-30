@@ -2,7 +2,7 @@ import numpy as np
 import pybullet as p
 import matplotlib.pyplot as plt
 
-from rm4d.robots import Simulator
+from third_party.rm4d.rm4d.robots import Simulator
 
 
 class BasePosGrid:

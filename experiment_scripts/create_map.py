@@ -4,9 +4,9 @@ import pathlib
 import numpy as np
 
 from rm4d import HitStats
-from rm4d.robots import Simulator
+from third_party.rm4d.rm4d.robots import Simulator
 
-from exp_utils import robot_types, map_types, constructor_types, Timer
+from third_party.rm4d.experiment_scripts.exp_utils import robot_types, map_types, constructor_types, Timer
 
 
 def parse_args():

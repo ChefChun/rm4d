@@ -8,9 +8,9 @@ import numpy as np
 import pybullet as p
 
 from rm4d import ReachabilityMap4D
-from rm4d.robots import Simulator, WX250S
+from third_party.rm4d.rm4d.robots import Simulator, WX250S
 
-from exp_utils import robot_types
+from third_party.rm4d.experiment_scripts.exp_utils import robot_types
 
 
 def parse_args():

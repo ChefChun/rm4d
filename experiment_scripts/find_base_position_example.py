@@ -4,12 +4,12 @@ import burg_toolkit as burg
 import matplotlib.pyplot as plt
 
 from rm4d import ReachabilityMap4D
-from rm4d.base_pos_grid import BasePosGrid
-from rm4d.robots import Simulator, Franka
+from third_party.rm4d.rm4d.base_pos_grid import BasePosGrid
+from third_party.rm4d.rm4d.robots import Simulator, Franka
 
-from exp_utils import Timer
-from eval_poses import evaluate_ik
-from calculate_accuracy import print_confusion_matrix
+from third_party.rm4d.experiment_scripts.exp_utils import Timer
+from third_party.rm4d.experiment_scripts.eval_poses import evaluate_ik
+from third_party.rm4d.experiment_scripts.calculate_accuracy import print_confusion_matrix
 
 
 map_fn = 'data/rm4d_franka_joint_42/10000000/rmap.npy'

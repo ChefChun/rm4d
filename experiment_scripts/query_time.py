@@ -1,7 +1,7 @@
 import os
 import numpy as np
 
-from exp_utils import get_map_type_from_exp_dir, get_sample_points_from_exp_dir, Timer
+from third_party.rm4d.experiment_scripts.exp_utils import get_map_type_from_exp_dir, get_sample_points_from_exp_dir, Timer
 
 
 experiments = {

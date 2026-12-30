@@ -5,9 +5,9 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from tqdm import tqdm
 
-from rm4d.robots import Simulator
-from rm4d.robots.assets import FRANKA_150_URDF, FRANKA_160_URDF, FRANKA_URDF
-from exp_utils import robot_types, franka_versions
+from third_party.rm4d.rm4d.robots import Simulator
+from third_party.rm4d.rm4d.robots.assets import FRANKA_150_URDF, FRANKA_160_URDF, FRANKA_URDF
+from third_party.rm4d.experiment_scripts.exp_utils import robot_types, franka_versions
 
 
 def parse_args():
