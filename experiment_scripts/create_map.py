@@ -47,7 +47,7 @@ def main(args):
     # set up everything
     sim = Simulator(with_gui=False)
     robot = robot_types[robot_type](sim)
-    z_limits = [0, robot.range_z]
+    z_limits = robot.z_limits
     xy_limits = [-robot.range_radius, robot.range_radius]
 
     rmap = map_types[map_type](xy_limits=xy_limits, z_limits=z_limits, voxel_res=0.05)

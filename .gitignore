@@ -54,3 +54,7 @@ coverage.xml
 
 # Sphinx documentation
 docs/_build/
+
+# wx250s
+rm4d/robots/assets/locobot_250s_kobuki/
+rm4d/robots/assets/wx250s/

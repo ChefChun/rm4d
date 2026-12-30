@@ -33,16 +33,17 @@ def get_sim_and_robot(robot_type, degrees):
     return sim, robot
 
 
-def get_evaluation_poses(max_radius, max_z, n_samples, seed):
+def get_evaluation_poses(max_radius, max_z, n_samples, seed, min_z=0.0):
     """
     We uniformly sample positions from a cylinder fitted into the space covered by the reachability map. Note that this
     excludes the corners of the map, but they are trivially not reachable by the robot.
     The orientation of the end-effector is randomly uniformly sampled.
 
     :param max_radius: radius of the cylinder from which to sample
-    :param max_z: height of the cylinder form which to sample
+    :param max_z: upper height of the cylinder
     :param n_samples: int, how many poses to sample
     :param seed: int, random seed
+    :param min_z: lower height of the cylinder
     :returns: np.ndarray (n_samples, 4, 4), EE-poses
     """
     rng = np.random.default_rng(seed)
@@ -62,7 +63,7 @@ def get_evaluation_poses(max_radius, max_z, n_samples, seed):
     tfs_ee[:, 0, 3] = x_pos
     tfs_ee[:, 1, 3] = y_pos
     # we uniformly sample z, so the 3d position will be uniformly within a cylinder.
-    tfs_ee[:, 2, 3] = rng.uniform(0.0, max_z, n_samples)
+    tfs_ee[:, 2, 3] = rng.uniform(min_z, max_z, n_samples)
 
     return tfs_ee
 
@@ -103,10 +104,10 @@ def main(args):
     pathlib.Path(data_dir).mkdir(parents=True, exist_ok=True)
 
     sim, robot = get_sim_and_robot(robot_type, degrees)
-    z_max = robot.range_z
+    z_min, z_max = robot.z_limits
     radius = robot.range_radius
 
-    poses = get_evaluation_poses(radius, z_max, num_samples, seed)
+    poses = get_evaluation_poses(radius, z_max, num_samples, seed, min_z=z_min)
     poses_fn = os.path.join(data_dir, 'poses.npy')
     np.save(poses_fn, poses)
 

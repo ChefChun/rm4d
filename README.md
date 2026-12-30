@@ -63,6 +63,48 @@ python create_map.py -r franka
 ```
 Per default, we create RM4D with 10M samples and save a checkpoint every 1M samples.
 
+To build a map for the WX250s arm extracted from the Kobuki LoCoBot, run from `experiment_scripts`:
+```commandline
+PYTHONPATH=.. python create_map.py -r wx250s -n 100000 -e 100000
+```
+The map uses `locobot/arm_base_link` as its reference and `locobot/rm4d_tcp_link` as its TCP.
+The TCP shares the origin of `locobot/ee_gripper_link` and has its +Z along the gripper's +X.
+For a target in `base_footprint`, first apply the inverse of the arm mounting transform, then convert the local TCP axes.
+In the bundled Kobuki model the arm mounting transform is a translation of `(0.097277, 0, 0.10795)` metres.
+Sampling holds the gripper open and checks arm self-collision. Verify candidate poses against the assembled LoCoBot and its surroundings before using them for planning.
+
+To visualize successive height slices in a PyBullet window, run from `experiment_scripts`:
+```commandline
+python visualize_height_sweep.py
+```
+This loads the latest Franka checkpoint and shows reachable TCP positions from low to high,
+with a fixed approach direction (downward by default). Press Space to pause/resume or Q to quit.
+Use `--interval 2` to slow playback, `--theta 90` for a horizontal approach,
+or `--z-min 0.3 --z-max 1.0` to restrict the height range.
+For feasible base positions at each target height, use `--mode inverse --x 0.5 --y 0`.
+Use `--map /path/to/rmap.npy` and `--robot ur5e` to select another map and robot.
+For the extracted WX250s arm, run `PYTHONPATH=.. python visualize_height_sweep.py --robot wx250s`.
+WX250s heights are relative to `arm_base_link`, and inverse mode shows arm mounting positions.
+In a fixed tilt slice, green cells contain at least one accepted sample.
+Use `--coverage` in forward mode to sweep across all tilt bins and azimuths.
+Positions with fewer occupied approach directions appear orange and positions with more appear green.
+The color represents the fraction of discretized approach directions present in the map at that position.
+Add `--show-unsampled` to see unobserved cells in gray.
+
+To score a set of candidate base poses by how many grasps they can reach, run from `experiment_scripts`:
+```commandline
+PYTHONPATH=.. python score_grasp_candidates.py data/rm4d_wx250s_joint_42/1000000/rmap.npy --demo
+```
+Replace `--demo` with `--bases bases.npy --grasps grasps.npy` to use your poses, and add
+`--output scores.csv` to save each base's counts and reachable fraction. Both input files
+contain `(N, 4, 4)` transforms expressed in the same world frame. For the WX250s, the base
+matrices describe `arm_base_link` and the grasp matrices describe `rm4d_tcp_link`.
+If the input base poses describe `base_footprint`, right-multiply each by the fixed
+footprint-to-arm mounting transform. If the target poses describe `ee_gripper_link`,
+right-multiply each by the fixed gripper-to-RM4D TCP transform.
+Forward counting tests all grasps from each base. Inverse counting adds one vote per grasp
+to each reachable base in the same supplied set, which gives the same integer counts.
+
 To evaluate accuracy, we need to build a number of evaluation poses:
 ```commandline
 python eval_poses.py -r franka -n 100000

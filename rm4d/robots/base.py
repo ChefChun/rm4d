@@ -42,6 +42,10 @@ class RobotBase(ABC):
         pass
 
     @property
+    def z_limits(self):
+        return [0, self.range_z]
+
+    @property
     @abstractmethod
     def end_effector_link_id(self):
         """
